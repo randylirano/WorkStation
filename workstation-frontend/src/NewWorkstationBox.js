@@ -1,40 +1,37 @@
 import AddIcon from '@mui/icons-material/Add';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
-import { grey } from '@mui/material/colors';
-
-import { Link } from 'react-router-dom';
 
 
-function NewWorkstationBox() {
+function NewWorkstationBox({ onClick }) {
     return (
         <Card
+            variant='outlined'
             sx={{
-                width: 100,
-                height: 100,
+                width: 180,
+                height: 140,
                 borderStyle: 'dashed',
-                borderColor: grey[700],
-                backgroundColor: grey[200],
+                borderWidth: 2,
+                backgroundColor: 'action.hover',
                 '&:hover': {
-                  backgroundColor: grey[400],
-                  opacity: [0.9, 0.8, 0.7],
+                    backgroundColor: 'action.selected',
                 },
             }}
         >
             <CardActionArea
+                onClick={onClick}
+                aria-label='new workstation'
                 sx={{
-                    height: '100%'
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                 }}
             >
-                <Link to='/workstation/new'>
-                    <AddIcon
-                        fontSize='large'
-                        sx={{ color: grey[700] }}
-                    />
-                </Link>
+                <AddIcon fontSize='large' color='action' />
             </CardActionArea>
         </Card>
-  );
+    );
 }
 
 export default NewWorkstationBox;
