@@ -8,37 +8,30 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 
 
-function SettingMenu() {
-    const [theme, setTheme] = useState('light');
+function SettingMenu({ mode, onModeChange }) {
     const [showToggle, setShowToggle] = useState(false);
 
-    const handleTheme = (event, newTheme) => {
-        setTheme(newTheme);
-    };
-
-    const toggleThemeGroup = (event) => {
-        setShowToggle(!showToggle);
+    const handleTheme = (event, newMode) => {
+        // ToggleButtonGroup sends null when the selected button is clicked again.
+        if (newMode) {
+            onModeChange(newMode);
+        }
     };
 
     return (
-        <Stack>
+        <Stack alignItems='stretch'>
             <Button
                 variant='text'
-            >
-                Logout
-            </Button>
-            <Button
-                variant='text'
-                onClick={toggleThemeGroup}
+                onClick={() => setShowToggle(!showToggle)}
             >
                 Theme
             </Button>
             { showToggle && (
                 <ToggleButtonGroup
-                    value={theme}
+                    value={mode}
                     exclusive
                     onChange={handleTheme}
-                    aria-label='theme alignment'
+                    aria-label='theme'
                 >
                     <ToggleButton value='light' aria-label='light theme'>
                         <LightModeIcon />
@@ -49,7 +42,7 @@ function SettingMenu() {
                 </ToggleButtonGroup>
             )}
         </Stack>
-  );
+    );
 }
 
 export default SettingMenu;

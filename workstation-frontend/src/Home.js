@@ -1,59 +1,47 @@
-import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import CenterComponent from './CenterComponent';
+import ExistingWorkstationBox from './ExistingWorkstationBox';
 import Logo from './Logo';
 import NewWorkstationBox from './NewWorkstationBox';
-import ExistingWorkstationBox from './ExistingWorkstationBox';
+import { createWorkstation, listWorkstations } from './store';
 
 
 function Home() {
+    const navigate = useNavigate();
+    const workstations = listWorkstations();
+
+    const handleCreate = () => {
+        const workstation = createWorkstation();
+        navigate(`/workstation/${workstation.id}`);
+    };
+
     return (
         <CenterComponent>
-            <Grid
-                item
-                spacing={2}
-            >
-                <Logo/>
+            <Grid item>
+                <Logo />
                 <Typography variant='h1'>Work Station</Typography>
-                <Button
-                    variant='text'
-                    component={Link}
-                    to={'/register'}
-                >
-                    Register
-                </Button>
-                <Typography variant='body'> / </Typography>
-                <Button
-                    variant='text'
-                    component={Link}
-                    to={'/login'}
-                >
-                    Login
-                </Button>
+                <Typography variant='subtitle1' color='text.secondary'>
+                    Notes, checklists and images on your own desk. Saved in this browser.
+                </Typography>
             </Grid>
-            <Grid
-                item
-                spacing={2}
-                direction='column'
-                sx={{
-                    alignSelf: 'center'
-                }}
-            >
-                <Stack
-                    direction='row'
-                    spacing={2}
-                >
-                    <ExistingWorkstationBox/>
-                    <NewWorkstationBox/>
-                </Stack>
+            <Grid item sx={{ maxWidth: 900, alignSelf: 'center' }}>
+                <Grid container spacing={2} justifyContent='center'>
+                    {workstations.map((workstation) => (
+                        <Grid item key={workstation.id}>
+                            <ExistingWorkstationBox workstation={workstation} />
+                        </Grid>
+                    ))}
+                    <Grid item>
+                        <NewWorkstationBox onClick={handleCreate} />
+                    </Grid>
+                </Grid>
             </Grid>
         </CenterComponent>
-  );
+    );
 }
 
 export default Home;

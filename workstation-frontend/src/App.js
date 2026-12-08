@@ -1,40 +1,54 @@
+import { useEffect, useMemo, useState } from 'react';
+
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import CssBaseline from '@mui/material/CssBaseline';
 
 import {
-  BrowserRouter,
-  Route,
-  Routes
-} from "react-router-dom";
+    HashRouter,
+    Route,
+    Routes
+} from 'react-router-dom';
 
 import Home from './Home';
-import Login from './Login'
 import Logo from './Logo';
-import Register from './Register';
 import SettingMenu from './SettingMenu';
 import Workstation from './Workstation';
 
 
-const theme = createTheme({
-    palette: {
-        primary: {
-            main: '#1E7363',
-        },
-        secondary: {
-            main: '#a73032',
-        },
-    },
-});
+const THEME_KEY = 'workstation-demo:theme';
 
 
 function App() {
+    const [mode, setMode] = useState(
+        () => (window.localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light')
+    );
+
+    useEffect(() => {
+        window.localStorage.setItem(THEME_KEY, mode);
+    }, [mode]);
+
+    const theme = useMemo(() => createTheme({
+        palette: {
+            mode,
+            primary: {
+                main: mode === 'dark' ? '#4DB6A3' : '#1E7363',
+            },
+            secondary: {
+                main: mode === 'dark' ? '#E57373' : '#a73032',
+            },
+        },
+    }), [mode]);
+
     return (
         <ThemeProvider theme={theme}>
-            <BrowserRouter>
+            <CssBaseline />
+            <HashRouter>
                 <Box
                     component='div'
                     position='fixed'
                     margin={2}
+                    zIndex={1200}
                 >
                     <Logo clickable />
                 </Box>
@@ -43,18 +57,20 @@ function App() {
                     position='fixed'
                     right={0}
                     margin={2}
+                    zIndex={1200}
+                    bgcolor='background.paper'
+                    borderRadius={1}
+                    boxShadow={2}
                 >
-                    <SettingMenu />
+                    <SettingMenu mode={mode} onModeChange={setMode} />
                 </Box>
                 <Routes>
-                    <Route exact path="/" element={<Home/>} />
-                    <Route exact path="/register" element={<Register/>} />
-                    <Route exact path="/login" element={<Login/>} />
-                    <Route exact path="/workstation/*" element={<Workstation/>} />
+                    <Route path='/' element={<Home />} />
+                    <Route path='/workstation/:id' element={<Workstation />} />
                 </Routes>
-            </BrowserRouter>
+            </HashRouter>
         </ThemeProvider>
-  );
+    );
 }
 
 export default App;
